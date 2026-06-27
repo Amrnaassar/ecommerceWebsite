@@ -1,0 +1,18 @@
+<h1>Category Id : {{selectedCatId}}</h1>
+<h2>{{mydate | date:"medium"}}</h2>
+<h1>Total Price : {{totalPrice}}</h1>
+<h2 >{{valDash | dashPipe}}</h2>
+<h2>{{prod}}</h2>
+<input type="text" #myinput/>
+<div class="mb-4">
+  <select class="form-select " aria-label="Default select example" id="" [(ngModel)]="selectedCatId"  >
+      <option selected value="0">All menu</option>
+
+    <option *ngFor="let cat of categories" [value]="cat.id" >{{cat.name}}</option>
+    
+  </select>
+</div>
+
+<div class="my-5 ">
+    <app-products [CatID]="selectedCatId" (onChangeTotalPrice)="calcTotalPrice($event)" (onSentProduct)="showProduct($event)"></app-products>
+</div>

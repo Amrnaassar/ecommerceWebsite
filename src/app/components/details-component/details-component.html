@@ -1,0 +1,24 @@
+<div class="card"  *ngIf="product"[ngStyle]="{border:(product.quantity==1)?'1px solid yellow':''}" appProductCard="gray" >
+          <img [src]="product.imgUrl" class="card-img-top" alt="...">
+          <div class="card-body"  >
+            <h5 class="card-title" [ngClass]="(product.quantity==1)?'text-danger':'text-success'">{{i}}_{{product.name}}</h5>
+            <p class="card-text">Price is : {{product.price | currency}}</p>
+            
+              @switch(product.quantity){
+              @case(1){
+                 <p >Quantity : Last Item</p>
+              }
+              @case(2){
+                <p>Quantity : Last Two Item</p>
+              }
+              @default{
+                <p>Quantity is : {{product.quantity}}</p>
+              }
+            }
+          </div>
+        </div>
+
+<button class="btn btn-primary my-3" (click)="back()">Back</button>
+    <br>
+<button class="back-btn" [disabled]="i==0" (click)="goPrev()">Back</button>
+<button class="next-btn" [disabled]="i==ids.length-1" (click)="goNext()">Next</button>

@@ -1,0 +1,53 @@
+
+
+<div class="row row-cols-1 row-cols-md-4 g-4">
+  <!-- <ng-container *ngFor="let product of products; let i=index;"> -->
+    @for(product of filteredProducts ;track product.id;let i=$index)
+    {
+      <div class="col"  >
+        <div class="card" [ngStyle]="{border:(product.quantity==1)?'1px solid yellow':''}" 
+        
+        appProductCard="gray" >
+          <img [src]="product.imgUrl" class="card-img-top" alt="...">
+          <div class="card-body"  >
+            <h5 class="card-title" [ngClass]="(product.quantity==1)?'text-danger':'text-success'">{{i+1}}. {{product.name}}</h5>
+            <p class="card-text">Price is : {{product.price | currency}}</p>
+            <!-- <p class="card-text" *ngIf="product.quantity!=1; else lastItem;">Quantity is : {{product.quantity}}</p>
+            <ng-template #lastItem>Quantity : Last Item</ng-template> -->
+            <!-- <div [ngSwitch]="product.quantity">
+              <p *ngSwitchCase="1">Quantity : Last Item</p>
+              <p *ngSwitchCase="2">Quantity : Last Two Item</p>
+              <p *ngSwitchDefault="">Quantity is : {{product.quantity}}</p>
+            </div> -->
+              @switch(product.quantity){
+              @case(1){
+                 <p >Quantity : Last Item</p>
+              }
+              @case(2){
+                <p>Quantity : Last Two Item</p>
+              }
+              @default{
+                <p>Quantity is : {{product.quantity|square}}</p>
+              }
+            }
+            <button class="btn btn-success px-3"(click)="navigateToDetails(product.id)" [routerLink]="['/details',product.id]"  >Details</button>
+            <button class="btn bg-danger ms-2 px-3"(click)="deleteProduct(product.id)"   >Delete</button>
+            <button class="btn bg-primary ms-2 px-3"(click)="updateProduct(product)"   >Update</button>
+
+            <!-- <input class="mb-2" type="number" #cnt/> -->
+            <!-- <button class="btn btn-success" (click)="addToCart(cnt.value,product.price,product)" >Details</button> -->
+          </div>
+        </div>
+      </div>
+    }@empty
+    {
+          @if (!isLoaded) {
+            <h3>Loading...</h3>
+          }
+
+          @if (isLoaded && filteredProducts.length === 0) {
+            <h1>No products found</h1>
+          }
+    }
+  <!-- </ng-container> -->
+</div>

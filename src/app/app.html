@@ -1,0 +1,9 @@
+<div [dir]="dir">
+<app-header></app-header>
+<div class="container m-5 bg-red">
+  <router-outlet></router-outlet>
+</div>
+<app-footer></app-footer>
+<h2>{{language$ | async}}</h2>
+
+</div>
